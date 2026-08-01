@@ -13,11 +13,7 @@ Usually the `Master Key` is created from the `Master Password` using `PBKDF2-SHA
 `PBKDF2-SHA256` is a KDF that applies a HMAC to a password as well as a salt (usually the email) and repeats the process multiple times (usually 600,000 iterations) to create a derived key.
 <br>
 
-Once a derived key is created, it is then stretched into a `Stretched Master key` which gets split up into an `Encryption Key` and a `Mac Key`.
-<br>
-The `Enc Key` and `Mac Key` is then used to decrypt the `Symmetric Key` which also gets split up into an `Enc Key` and `Mac Key`.
-<br>
-The `Enc Key` and `Mac Key` from the `Symmetric Key` is then used to decrypt and encrypt items.
+Once a derived key is created, it is then stretched into a `Stretched Master key` which gets split up into an `Encryption Key` and a `Mac Key`. The `Enc Key` and `Mac Key` is then used to decrypt the `Symmetric Key` which also gets split up into an `Enc Key` and `Mac Key`. The `Enc Key` and `Mac Key` from the `Symmetric Key` is then used to decrypt and encrypt items.
 
 ## Encrypting and Decrypting Items
 Each Cipher (also called Item) has its own key which gets split up into the Cipher's Enc and Mac Key. 
