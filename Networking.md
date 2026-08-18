@@ -29,6 +29,7 @@ When logging into an account, Bitwarden sends a `POST` Prelogin password request
 After sending a prelogin request upon login, it sends a `GET` request to `/api/devices/knowndevice` with a simple `true` or `false` response.
 
 ## Retrieving a token
+### Fresh Tokens
 To retrieve a token upon login, VaultWarden sends a `POST` request to `/identity/connect/token` with a `application/x-www-form-urlencoded; charset=utf-8` that contains:
  - `scope`: `api offline_access`
  - `client_id`: `web`
@@ -40,10 +41,12 @@ To retrieve a token upon login, VaultWarden sends a `POST` request to `/identity
  - `password`: Master Password Hash
 
 The `POST` request then returns a JSON response with the `Key`, `Kdf`, `KdfIterations`, `KdfMemory`, `KdfParallelism`, `access_token`, `expires_in` and `refresh_token`.
-<br> <br>
+
+### Using Refresh Token
 To retrieve a token with a refreshToken, send a `POST` request to `identity/connect/token` and send a JSON request with the `grant_type` (`refresh_token`), `client_id` (`web`) and `refresh_token` which will pass back a JSON response with the `access_token`, `expires_in` and `refresh_token`.
 
 ## Logging In
+### Prelogin Request
 When logging in, Bitwarden sends a `POST` request to `<VWURL>/identity/accounts/prelogin/password` with the email as the request in `JSON` format.
 It then returns a JSON with the following information which will be required to decrypt the vault and make the `masterPasswordHash`. The response looks something like this:
 ```
@@ -58,9 +61,11 @@ It then returns a JSON with the following information which will be required to 
 > [!NOTE]
 > If you provide an incorrect useragent, or an invalid one, you will always get `600 000` iterations or the request will fail.
 
+### Known device request
 It then sends a `GET` request to `<VWURL>/api/devices/knowndevice` with no request. Bitwarden will then return a `true` or `false` response.
 It isnt very clear what this is used for.
 
+### New Token Request
 Upon submitting the password, Bitwarden send a whole ton of requests.<br>
 First, it sends a `POST` request to `<VWURL>/identity/connect/token` with a content-type of `application/x-www-form-urlencoded; charset=utf-8`, with the following as the request data: 
  - scope "api offline_access"
@@ -104,7 +109,7 @@ export enum DeviceType {
   DuckDuckGoBrowser = 26,
 }
 ```
-Bitwarden then responds with a `JSON` response like the following
+Bitwarden then responds with a `JSON` response with the following
 ```
 {
     "AccountKeys": {
@@ -148,3 +153,215 @@ Bitwarden then responds with a `JSON` response like the following
     "token_type": "Bearer"
 }
 ```
+
+### Config Request
+VaultWarden then sends a `GET` request to `<VWURL>/api/config` with a JSON response like this:
+```
+{
+    "environment": {
+        "api": ...,
+        "cloudRegion": null,
+        "identity": ...,
+        "notifications": ...,
+        "sso": "",
+        "vault": ...
+    },
+    "featureStates": {
+        "pm-19148-innovation-archive": true
+    },
+    "gitHash": "f21a3ada",
+    "object": "config",
+    "push": {
+        "pushTechnology": 0,
+        "vapidPublicKey": null
+    },
+    "server": {
+        "name": "Vaultwarden",
+        "url": "https://github.com/dani-garcia/vaultwarden"
+    },
+    "settings": {
+        "disableUserRegistration": false
+    },
+    "version": "2025.12.0"
+}
+```
+
+### Sync Request
+VaultWarden then sends a `GET` request to `<VWURL>/api/sync` which returns a JSON response like this:
+```
+{
+  "ciphers": [
+    {
+      "archivedDate": "2026-08-10T07:52:03.231119Z",
+      "attachments": null,
+      "card": null,
+      "collectionIds": [],
+      "creationDate": "2026-07-31T06:51:25.742018Z",
+      "data": {
+        ... // REMEMBER: Bitwarden requires a String as Data
+      },
+      "deletedDate": "2026-08-10T07:48:04.106107Z",
+      "edit": true,
+      "favorite": false,
+      "fields": [
+        {
+          "linkedId": null,
+          "name": "...",
+          "type": 0, // 0 for text, 1 for hidden, 2 for checkbox, 3 for linked
+          "value": "..."
+        }
+      ],
+      "folderId": null,
+      "id": "<RANDOM GUID>",
+      "identity": null,
+      "key": "...",
+      "login": {
+        "autofillOnPageLoad": null,
+        "fido2Credentials": null,
+        "password": "...",
+        "passwordRevisionDate": null,
+        "totp": "...",
+        "uri": "...",
+        "uris": [
+          {
+            "match": null,
+            "uri": "...",
+            "uriChecksum": "..."
+          }
+        ],
+        "username": "..."
+      },
+      "name": "...",
+      "notes": "...",
+      "object": "cipherDetails",
+      "organizationId": null,
+      "organizationUseTotp": true,
+      "passwordHistory": [],
+      "permissions": {
+        "delete": true,
+        "restore": true
+      },
+      "reprompt": 0,
+      "revisionDate": "2026-08-10T07:48:34.271624Z",
+      "secureNote": null,
+      "sshKey": null,
+      "type": 1,
+      "viewPassword": true
+    }
+  ],
+  "collections": [],
+  "deletedCiphers": [],
+  "deletedFolders": [],
+  "domains": {
+    ...
+  },
+  "folders": [
+    {
+      "id": "<RANDOM GUID>",
+      "name": "...",
+      "object": "folder",
+      "revisionDate": "2026-07-31T06:46:39.236881Z"
+    }
+  ],
+  "object": "sync",
+  "policies": [],
+  "profile": {
+    "_status": 0,
+    "avatarColor": "#8200db",
+    "creationDate": "2026-04-17T05:22:32.690513Z",
+    "culture": "en-US",
+    "email": "<EMAIL>",
+    "emailVerified": true,
+    "forcePasswordReset": false,
+    "id": "<RANDOM GUID>",
+    "key": "...",
+    "name": "<Name>",
+    "object": "profile",
+    "organizations": [],
+    "premium": true,
+    "premiumFromOrganization": false,
+    "privateKey": "...",
+    "providerOrganizations": [],
+    "providers": [],
+    "securityStamp": "<RANDOM GUID>",
+    "twoFactorEnabled": false,
+    "usesKeyConnector": false
+  },
+  "sends": [],
+  "userDecryption": {
+    "masterPasswordUnlock": {
+      "kdf": {
+        "iterations": <ITERATIONS>,
+        "kdfType": 0,
+        "memory": null,
+        "parallelism": null
+      },
+      "masterKeyEncryptedUserKey": "...",
+      "masterKeyWrappedUserKey": "...",
+      "salt": "<EMAIL>"
+    }
+  }
+}
+
+```
+This vault JSON is used to sync vault ciphers or vault keys.
+
+### Websocket
+After getting the vault, VaultWarden then establishes a connection with the WebSocket URL `<VWURL>/notifications/hub?access_token=...`. Here are the notify types:
+ - `0`: Cipher is updated
+ - `1`: Cipher is created
+ - `2`: Cipher is deleted
+ - `3`: Folder is deleted
+ - `4`: All Ciphers changed
+ - `5`: Whole vault changed
+ - `6`: Org Keys Changed
+ - `7`: Folder is created
+ - `8`: Folder is updated
+ - `9`: Cipher is binned
+ - `10`: Account settings changed
+ - `11`: Logout
+
+### Profile Request
+It then sends a GET request to `<VWURL>/api/accounts/profile` which returns a JSON response:
+```
+{
+    "_status": 0,
+    "avatarColor": "#8200db",
+    "creationDate": "2026-04-17T05:22:32.690513Z",
+    "culture": "en-US",
+    "email": <EMAIL>,
+    "emailVerified": true,
+    "forcePasswordReset": false,
+    "id": <UNIQUE GUID>,
+    "key": "...",
+    "name": <NAME>,
+    "object": "profile",
+    "organizations": [],
+    "premium": true,
+    "premiumFromOrganization": false,
+    "privateKey": "...",
+    "providerOrganizations": [],
+    "providers": [],
+    "securityStamp": <UNIQUE GUID>,
+    "twoFactorEnabled": false,
+    "usesKeyConnector": false
+}
+```
+
+### Revision Date Request
+After that, it sends a GET request to `<VWURL>/api/accounts/revision-date` that returns a number
+
+### Pending Request
+It then sends a GET request to `<VWURL>/api/auth-requests/pending` which returns a JSON response like the following:
+```
+{
+    "continuationToken": null,
+    "data": [],
+    "object": "list"
+}
+```
+
+## Unlocking
+First, VaultWarden retrieves a new accessToken via [Refresh Token](#using-refresh-token). 
+Then it re-sync's the vault using a [Sync Request](#sync-request) and then retrieves profile info using a [Profile Request](#profile-request).
+It then gets the revision date and pending info using a [Revision Date Request](#revision-date-request) and a [Pending Request](#pending-request).
