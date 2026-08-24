@@ -18,7 +18,7 @@ Bitwarden requires a valid useragent or it will result in random weird responses
 When logging into an account, Bitwarden sends a `POST` Prelogin password request to `/identity/accounts/prelogin/password` with a JSON email. Then it recieves a JSON response like: 
 ```
 {
-    "kdf": 0,
+    "kdf": 0, // Or 1 for Argon2ID
     "kdfIterations": 600001,
     "kdfMemory": null,
     "kdfParallelism": null
