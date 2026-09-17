@@ -1,0 +1,5 @@
+# Architecture
+Architecture is a very important part of designing an app as it determines how easy and future proof your app will be as you keep developing it. Clientwarden is currently on its second re-architecturing as the old architecture promoted a god class which owned everything. This doc will outline how Clientwarden is structured.
+
+## Codebase Architecture
+Clientwarden has a multi-platform Vault library and a platform-specific UI application. Most UI frameworks aren't built in C++, like Kotlin Compose or Swift UI or Flutter. Due to this, the UI needs a simple way to access the Vault library without having to intertwine both parts. The easiest way to do this, is to have a callback on the UI application and a bunch of simple functions in a separate `UI Bridge` that can be used to set the callback. On MacOS, the UI Bridge creates a bunch of functions which sets a specific callback func. All these callback func setters are then called in a simple `setupCallbacks` func which is then called from the UI.
