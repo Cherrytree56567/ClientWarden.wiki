@@ -37,3 +37,5 @@ Clientwarden relies on Botan to store all sensitive data (passwords, etc - no ex
 | Reliability     | Store logs in a file and use try, catch for all vault/ui stuff           |
 
 ## Building Block View
+
+![](https://raw.githubusercontent.com/Cherrytree56567/ClientWarden/17138a946071b9e837fa098e8e210063b96ea2e3/assets/Diagram.svg)
