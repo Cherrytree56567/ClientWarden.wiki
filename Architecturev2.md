@@ -35,3 +35,5 @@ Clientwarden relies on Botan to store all sensitive data (passwords, etc - no ex
 | Efficiency      | Must use threading for all Vault ops in UI. Reduce expensive operations. |
 | Maintainability | Have one comment per func and one per class.                             |
 | Reliability     | Store logs in a file and use try, catch for all vault/ui stuff           |
+
+## Building Block View
