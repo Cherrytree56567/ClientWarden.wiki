@@ -1,6 +1,11 @@
 # Architecture
 This is the second revision of the ClientWarden Architecture.
 
+<!--
+  -- Thanks to ARC42
+  -- https://docs.arc42.org/section-1/
+-->
+
 ## Introduction and Goals
 ClientWarden is designed to be a *secure*, *visually appealing*, *well designed*, *lightweight* and *platform specific* alternative to the default Bitwarden Client which is based on Electron. The goal is a native alternative to Bitwarden, with the same features at a fraction of the resources.
 
