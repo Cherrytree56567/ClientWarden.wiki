@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
 <svg width="100%" height="100%" viewBox="0 0 1920 1080" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;">
-    <g transform="matrix(1,0,0,1,137.993,331.003)">
-        <g>
-            <g transform="matrix(0.863892,0,0,1.05406,55.0797,-11.2982)">
+    <g transform="matrix(1,0,0,1,137.993,312.097)">
+        <g transform="matrix(1,0,0,1.04249,0,-8.88058)">
+            <g transform="matrix(0.863892,0,0,1.2097,55.0797,-43.8261)">
                 <rect x="404.678" y="208.997" width="966.158" height="412.567" style="fill:rgb(17,17,27);"/>
             </g>
             <g transform="matrix(1,0,0,1,-108.435,-29.2733)">
@@ -13,7 +13,9 @@
             </g>
         </g>
         <g>
-            <rect x="430.918" y="292.975" width="715.631" height="323.312" style="fill:rgb(24,24,37);stroke:rgb(147,153,178);stroke-width:1px;"/>
+            <g transform="matrix(1,0,0,1.23792,0,-69.7032)">
+                <rect x="430.918" y="292.975" width="715.631" height="323.312" style="fill:rgb(24,24,37);stroke:rgb(147,153,178);stroke-width:0.89px;"/>
+            </g>
             <g transform="matrix(1,0,0,1,-91.786,45.5571)">
                 <g transform="matrix(32,0,0,32,614.322,292.088)">
                 </g>
@@ -30,7 +32,7 @@
                 <text x="538.275px" y="292.088px" style="font-family:'SFProText-Regular', 'SF Pro Text';font-size:24px;fill:rgb(205,214,244);">Or<tspan x="565.58px " y="292.088px ">c</tspan>hes<tspan x="619.287px " y="292.088px ">t</tspan>rat<tspan x="658.932px " y="292.088px ">o</tspan>r</text>
             </g>
         </g>
-        <g>
+        <g transform="matrix(1,0,0,1,0,-1)">
             <g transform="matrix(0.857475,0,0,0.696547,257.089,109.76)">
                 <rect x="447.568" y="361.705" width="198.413" height="92.925" style="fill:rgb(30,30,46);stroke:rgb(147,153,178);stroke-width:1.28px;"/>
             </g>
@@ -40,7 +42,7 @@
                 <text x="538.275px" y="292.088px" style="font-family:'SFProText-Regular', 'SF Pro Text';font-size:24px;fill:rgb(205,214,244);">Settings</text>
             </g>
         </g>
-        <g>
+        <g transform="matrix(1,0,0,1,0,-1)">
             <g transform="matrix(0.857475,0,0,0.696547,451.78,109.76)">
                 <rect x="447.568" y="361.705" width="198.413" height="92.925" style="fill:rgb(30,30,46);stroke:rgb(147,153,178);stroke-width:1.28px;"/>
             </g>
@@ -60,7 +62,7 @@
                 <text x="538.275px" y="292.088px" style="font-family:'SFProText-Regular', 'SF Pro Text';font-size:24px;fill:rgb(205,214,244);">Ses<tspan x="579.608px " y="292.088px ">s</tspan>ion</text>
             </g>
         </g>
-        <g transform="matrix(1,0,0,1,-196.363,82.091)">
+        <g transform="matrix(1,0,0,1,-195.363,82.091)">
             <g transform="matrix(0.857475,0,0,0.696547,451.78,109.76)">
                 <rect x="447.568" y="361.705" width="198.413" height="92.925" style="fill:rgb(30,30,46);stroke:rgb(147,153,178);stroke-width:1.28px;"/>
             </g>
@@ -90,7 +92,37 @@
                 <text x="538.275px" y="292.088px" style="font-family:'SFProText-Regular', 'SF Pro Text';font-size:24px;fill:rgb(205,214,244);">Netw<tspan x="596.635px " y="292.088px ">o</tspan>rk</text>
             </g>
         </g>
-        <g>
+        <g transform="matrix(1,0,0,1,-195.55,165.608)">
+            <g transform="matrix(0.857475,0,0,0.696547,451.78,109.76)">
+                <rect x="447.568" y="361.705" width="198.413" height="92.925" style="fill:rgb(30,30,46);stroke:rgb(147,153,178);stroke-width:1.28px;"/>
+            </g>
+            <g transform="matrix(1,0,0,1,309.922,110.606)">
+                <g transform="matrix(24,0,0,24,594.033,292.088)">
+                </g>
+                <text x="538.275px" y="292.088px" style="font-family:'SFProText-Regular', 'SF Pro Text';font-size:24px;fill:rgb(205,214,244);">Sync</text>
+            </g>
+        </g>
+        <g transform="matrix(1,0,0,1,-0.935111,165.608)">
+            <g transform="matrix(0.857475,0,0,0.696547,451.78,109.76)">
+                <rect x="447.568" y="361.705" width="198.413" height="92.925" style="fill:rgb(30,30,46);stroke:rgb(147,153,178);stroke-width:1.28px;"/>
+            </g>
+            <g transform="matrix(1,0,0,1,309.922,110.606)">
+                <g transform="matrix(24,0,0,24,631.838,292.088)">
+                </g>
+                <text x="538.275px" y="292.088px" style="font-family:'SFProText-Regular', 'SF Pro Text';font-size:24px;fill:rgb(205,214,244);">Settings</text>
+            </g>
+        </g>
+        <g transform="matrix(1,0,0,1,-388.141,248.725)">
+            <g transform="matrix(0.857475,0,0,0.696547,451.78,109.76)">
+                <rect x="447.568" y="361.705" width="198.413" height="92.925" style="fill:rgb(30,30,46);stroke:rgb(147,153,178);stroke-width:1.28px;"/>
+            </g>
+            <g transform="matrix(1,0,0,1,309.922,110.606)">
+                <g transform="matrix(24,0,0,24,622.393,292.088)">
+                </g>
+                <text x="538.275px" y="292.088px" style="font-family:'SFProText-Regular', 'SF Pro Text';font-size:24px;fill:rgb(205,214,244);">A<tspan x="553.861px 567.865px 576.408px " y="292.088px 292.088px 292.088px ">uto</tspan>Fill</text>
+            </g>
+        </g>
+        <g transform="matrix(1,0,0,1,0.683718,83.1013)">
             <path d="M809.33,534.665L809.33,584.721C809.33,588.77 806.043,592.056 801.995,592.056L646.531,592.056C642.482,592.056 639.196,588.77 639.196,584.721L639.196,534.665C639.196,530.616 642.482,527.329 646.531,527.329L801.995,527.329C806.043,527.329 809.33,530.616 809.33,534.665Z" style="fill:rgb(30,30,46);stroke:rgb(147,153,178);stroke-width:1px;"/>
             <g transform="matrix(1,0,0,1,116.756,276.318)">
                 <g transform="matrix(24,0,0,24,623.108,292.088)">
@@ -103,7 +135,7 @@
             <path d="M628.739,394.069L628.739,445.069L760.173,445.069L760.173,485.904L768.71,485.693L760.173,485.904L760.173,445.069L628.739,445.069L628.739,394.069L617.702,394.069L628.739,394.069Z" style="fill:rgb(30,30,46);stroke:rgb(147,153,178);stroke-width:0.81px;"/>
         </g>
     </g>
-    <g transform="matrix(0.580514,0,0,0.624485,449.541,-72.9911)">
+    <g transform="matrix(0.580514,0,0,0.624485,449.541,-91.8971)">
         <g transform="matrix(0.863892,0,0,1.05406,55.0797,-11.2982)">
             <rect x="404.678" y="208.997" width="966.158" height="412.567" style="fill:rgb(17,17,27);"/>
         </g>
@@ -113,7 +145,7 @@
             <text x="538.275px" y="292.088px" style="font-family:'SFProText-Regular', 'SF Pro Text';font-size:32px;fill:rgb(205,214,244);">UI</text>
         </g>
     </g>
-    <g transform="matrix(0.580514,0,0,0.624485,448.94,219.147)">
+    <g transform="matrix(0.580514,0,0,0.624485,448.94,200.241)">
         <g transform="matrix(0.863892,0,0,0.635634,55.0797,76.1516)">
             <rect x="404.678" y="208.997" width="966.158" height="412.567" style="fill:rgb(17,17,27);"/>
         </g>
@@ -123,7 +155,7 @@
             <text x="538.275px" y="292.088px" style="font-family:'SFProText-Regular', 'SF Pro Text';font-size:32px;fill:rgb(205,214,244);">UI Bridge</text>
         </g>
     </g>
-    <g transform="matrix(0.579064,0,0,0.636993,448.796,-82.5979)">
+    <g transform="matrix(0.579064,0,0,0.636993,448.796,-101.504)">
         <rect x="430.918" y="292.975" width="715.631" height="323.312" style="fill:rgb(24,24,37);stroke:rgb(147,153,178);stroke-width:1.64px;"/>
         <g transform="matrix(1,0,0,1,-91.786,45.5571)">
             <g transform="matrix(32,0,0,32,796.682,292.088)">
@@ -131,7 +163,7 @@
             <text x="538.275px" y="292.088px" style="font-family:'SFProText-Regular', 'SF Pro Text';font-size:32px;fill:rgb(205,214,244);">Clientw<tspan x="650.072px 667.729px 679.447px " y="292.088px 292.088px 292.088px ">ard</tspan>enApp</text>
         </g>
     </g>
-    <g transform="matrix(1,0,0,1,71.2381,-380.944)">
+    <g transform="matrix(1,0,0,1,71.2381,-399.85)">
         <path d="M809.33,534.665L809.33,584.721C809.33,588.77 806.043,592.056 801.995,592.056L646.531,592.056C642.482,592.056 639.196,588.77 639.196,584.721L639.196,534.665C639.196,530.616 642.482,527.329 646.531,527.329L801.995,527.329C806.043,527.329 809.33,530.616 809.33,534.665Z" style="fill:rgb(30,30,46);stroke:rgb(147,153,178);stroke-width:1px;"/>
         <g transform="matrix(1,0,0,1,116.756,276.318)">
             <g transform="matrix(24,0,0,24,643.674,292.088)">
@@ -139,7 +171,7 @@
             <text x="538.275px" y="292.088px" style="font-family:'SFProText-Regular', 'SF Pro Text';font-size:24px;fill:rgb(205,214,244);">Na<tspan x="568.861px 581.869px 596.647px " y="292.088px 292.088px 292.088px ">vPa</tspan>nel</text>
         </g>
     </g>
-    <g transform="matrix(1,0,0,1,266.328,-380.944)">
+    <g transform="matrix(1,0,0,1,266.328,-399.85)">
         <path d="M809.33,534.665L809.33,584.721C809.33,588.77 806.043,592.056 801.995,592.056L646.531,592.056C642.482,592.056 639.196,588.77 639.196,584.721L639.196,534.665C639.196,530.616 642.482,527.329 646.531,527.329L801.995,527.329C806.043,527.329 809.33,530.616 809.33,534.665Z" style="fill:rgb(30,30,46);stroke:rgb(147,153,178);stroke-width:1px;"/>
         <g transform="matrix(1,0,0,1,116.756,276.318)">
             <g transform="matrix(24,0,0,24,662.201,292.088)">
@@ -147,7 +179,7 @@
             <text x="538.275px" y="292.088px" style="font-family:'SFProText-Regular', 'SF Pro Text';font-size:24px;fill:rgb(205,214,244);">It<tspan x="553.24px " y="292.088px ">e</tspan>msP<tspan x="615.174px " y="292.088px ">a</tspan>nel</text>
         </g>
     </g>
-    <g transform="matrix(1,0,0,1,71.5025,-300.813)">
+    <g transform="matrix(1,0,0,1,71.5025,-319.719)">
         <path d="M809.33,534.665L809.33,584.721C809.33,588.77 806.043,592.056 801.995,592.056L646.531,592.056C642.482,592.056 639.196,588.77 639.196,584.721L639.196,534.665C639.196,530.616 642.482,527.329 646.531,527.329L801.995,527.329C806.043,527.329 809.33,530.616 809.33,534.665Z" style="fill:rgb(30,30,46);stroke:rgb(147,153,178);stroke-width:1px;"/>
         <g transform="matrix(1,0,0,1,116.756,276.318)">
             <g transform="matrix(24,0,0,24,649.756,292.088)">
@@ -155,16 +187,16 @@
             <text x="538.275px" y="292.088px" style="font-family:'SFProText-Regular', 'SF Pro Text';font-size:24px;fill:rgb(205,214,244);">SideP<tspan x="602.729px " y="292.088px ">a</tspan>nel</text>
         </g>
     </g>
-    <g transform="matrix(1,0,0,1,264.388,-210.03)">
+    <g transform="matrix(1,0,0,1,264.388,-228.936)">
         <path d="M628.739,394.069L628.739,559.693L628.739,394.069L617.702,394.069L628.739,394.069Z" style="fill:rgb(30,30,46);stroke:rgb(147,153,178);stroke-width:1px;"/>
     </g>
-    <g transform="matrix(1,0,0,0.548302,264.388,42.782)">
+    <g transform="matrix(1,0,0,0.548302,264.388,23.876)">
         <path d="M628.739,394.069L628.739,559.693L628.739,394.069L617.702,394.069L628.739,394.069Z" style="fill:rgb(30,30,46);stroke:rgb(147,153,178);stroke-width:1.24px;"/>
     </g>
-    <g transform="matrix(-1,0,0,1,1521.87,-226.03)">
+    <g transform="matrix(-1,0,0,1,1521.87,-244.936)">
         <path d="M628.739,394.069L628.739,559.693L628.739,394.069L617.702,394.069L628.739,394.069Z" style="fill:rgb(30,30,46);stroke:rgb(147,153,178);stroke-width:1px;"/>
     </g>
-    <g transform="matrix(-1,0,0,0.667468,1521.87,250.4)">
+    <g transform="matrix(-1,0,0,0.667468,1521.87,231.494)">
         <path d="M628.739,394.069L628.739,559.693L628.739,394.069Z" style="fill:rgb(30,30,46);stroke:rgb(147,153,178);stroke-width:1.18px;"/>
     </g>
 </svg>

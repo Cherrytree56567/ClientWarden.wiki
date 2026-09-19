@@ -27,7 +27,7 @@ ClientWarden must be able to manage vault items, sync with BitWarden and have se
  - Strict separation between Vault and UI
 
 ## Solution Strategy
-Clientwarden relies on Botan to store all sensitive data (passwords, etc - no exceptions), extensive loggin, multi-threading and comments for code maintainability
+Clientwarden relies on Botan to store all sensitive data (passwords, etc - no exceptions), extensive logging, multi-threading and comments for code maintainability
 
 | Goal            | Solution                                                                 |
 |-----------------|--------------------------------------------------------------------------|
@@ -39,6 +39,21 @@ Clientwarden relies on Botan to store all sensitive data (passwords, etc - no ex
 ## Building Block View
 
 ![](https://raw.githubusercontent.com/Cherrytree56567/ClientWarden/17138a946071b9e837fa098e8e210063b96ea2e3/assets/Diagram.svg)
+
+### Vault Manager
+The Vault Manager handles multiple Vault's and contains a static instance with some funcs to access, initialise and shutdown all vault(s). It contains an array of `shared_ptr`'s to allow the storage of multiple derived Vault classes to support a multitude of APIs.
+
+### Vault
+The Vault is a base class that can be derived per password manager API (eg: BitWardenVault). The Vault then contains a `shared_ptr` of the `Orchestrator`, `Settings`, `Profile`, `Features`, `Sync`, `Crypto`, `Network`, `Session`, `AutoFill`, etc. These `shared_ptr`'s are then set by the derived class which also exposes a getter to access the derived Vault Feature (`Crypto` is an example of a Vault Feature).
+
+### UI Bridge
+The UI Bridge allows the UI to access the Vault and vice versa. The UI Bridge prevents the UI from directly accessing the Vault to prevent it from being intertwined (Learnt my lesson from WinUI Dev).
+
+### UI
+The UI consists of 3 essential screens, the VaultUI, Login and Unlock which are controlled by the `ClientWardenApp`. This can also be extended to the Settings and About Screens.
+
+### VaultUI
+The Vault UI contains 3 essential parts, the NavPanel, ItemsPanel and SidePanel. The NavPanel allows the user to easily filter by item, favorites, folder, etc. The Items Panel contains a Search Bar and displays the list of items to the user. The SidePanel is the main part which allows the user to edit the item.
 
 ## Architecture Descisions
 
@@ -52,6 +67,7 @@ Consequences:
  - UI must be maintained and built for each platform
  - Increases Development time for UI
  - Requires a stable Bridge to access UI and Vault Core
+ - Risks the individual UI apps from being outdated with the current Vault API
 
 ### ADR 2: Vault Manager handles Vault
 ClientWarden will eventually need to support multiple vaults while separating the data from each vault.
@@ -70,6 +86,7 @@ Consequences:
  - Data is zero'd on release
  - A bit more difficult to use
  - Should use a check to ensure no `std::string`'s are used
+ - Dependencies risk from Botan itself (like CVE's)
 
 ### ADR 4: CMake as the Primary Build System
 The Vault must be multi-platform and must be linked against a separate UI per platform using the platform's own native toolchain.
@@ -101,7 +118,8 @@ Consequences:
 | Goal            | Solution                                                                 |
 |-----------------|--------------------------------------------------------------------------|
 | Security        | All Sensitive Data must always be held in Botan::secure_vector           |
-| Efficiency      | Must use threading for all Vault ops in UI. Reduce expensive operations. |
+| Efficiency      | Must be lightweight and use the least amount of resources possible.      |
+| Performance     | Must use threading for all Vault ops in UI. Reduce expensive operations. |
 | Maintainability | Have one comment per func and one per class.                             |
 | Reliability     | Store logs in a file and use try, catch for all vault/ui stuff           |
 
@@ -115,4 +133,33 @@ No plaintext sensitive data should be recoverable from the dump except for data 
 
 #### QS 2: Idle ClientWarden Memory Usage vs. BitWarden Memory Usage
 User's Machine has the app running with the Vault Core active and unlocked, idle.
-Measured after 1min of inactive usage
+Measured after 1min of inactive usage.
+Memory usage should be drastically reduced compared to the official BitWarden Desktop Clients (ClientWarden ~70mb).
+
+#### QS 3: Switch vault's mid-sync
+User's Machine has the app running with Multiple vaults loaded and unlocked. Vault 1 is in the process of syncing.
+User selects a different vault mid-sync.
+Vault 1 completes syncing in the background
+
+#### QS 4: UI Responsiveness
+User's Machine has the app started with the Vault Core active but locked.
+User attempts to unlock the Vault.
+UI temporarily shows a loading screen for < 100ms and then proceed to show VaultUI Scaffold (if necessary) to make the user temporarily think that the Vault is unlocked to stall for time and to create a smooth experience. After Vault has loaded, UI elements animate to display elements from top to bottom.
+
+### Change Scenarios
+These are some example scenarios to determine how the app should behave
+
+#### QS 5: Add a new core Vault feature
+Vault already has existing parts like `Crypto`, `Network`, `Session`, `Profile`, `Features`, `Sync`, `Settings`, `AutoFill` and `Orchestrator`.
+A new core feature needs to be added (eg: biometric support)
+Achieved by creating a new base Vault class to hold it.
+
+## Risks and Technical Debt
+Here are a bunch of *possible* risks that could cause Technical Debt in ClientWarden
+
+| Risk                                                     | Impact                                                                            | Solution                                |
+|----------------------------------------------------------|-----------------------------------------------------------------------------------|-----------------------------------------|
+| No compile-time requirement to use Botan `secure_vector` | `High` - It causes a breach in the security goal                                  | Add a static analysis or lint check to flag the use of `std::string` in the VaultCore + add it to the review checklist |
+| No use of multithreading in slow funcs                   | `Medium` - Slows down the app and makes it unresponsive + causes crashes          | Add to review checklist + use multithreading only in the UI |
+| No Tests for individual Vault classes                    | `Medium` - Bugs are harder to catch and may cascade into larger problems later on | Use a test for each function in each Vault Class |
+| No comments on code                                      | `Medium` - Makes the code unmaintainable and harder for others to contribute      | Have a comment for each func and one for each class |
