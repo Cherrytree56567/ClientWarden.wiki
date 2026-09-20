@@ -13,38 +13,38 @@ All Item modifiers (eg: `LoginItem`) must be nested inside an `items` folder. <b
 All C++ Files and Headers must use `.cpp` and `.h`.
 
 ### C++ Conventions
-*Classes*/*Structs* must utilise Pascal Case for naming, eg: `DriversLicense`, `Crypto`, etc. (Note: file names must still use Lower Snake Case) <br>
-*Functions* must utilise Camel Case for naming, eg: `getName`, `getUsername`, etc. <br>
-*Local Variables* must utilise Snake case for naming, eg: `license_item`, etc <br>
-*Global Variables* must utilise Snake case with a prepending of `g_`, eg: `g_vault_manager`, etc <br>
-*Member Variables* must utilise Snake case with a prepending of `m_`, eg: `m_vault`, etc <br>
-*Private Variables*/*Functions* must append a `_` with the above rules applied, eg: `m_vault_`, `unlock_`, etc <br>
-All *Global Consts* must prepend a `c_` with the above rules applied, eg: `c_app_name`, etc <br>
-All *Defines* must use All Caps with Snake Case, eg: `CLIENTWARDEN_APP`, etc <br>
+**Classes**/**Structs** must utilise Pascal Case for naming, eg: `DriversLicense`, `Crypto`, etc. (Note: file names must still use Lower Snake Case) <br>
+**Functions** must utilise Camel Case for naming, eg: `getName`, `getUsername`, etc. <br>
+**Local Variables** must utilise Snake case for naming, eg: `license_item`, etc <br>
+**Global Variables** must utilise Snake case with a prepending of `g_`, eg: `g_vault_manager`, etc <br>
+**Member Variables** must utilise Snake case with a prepending of `m_`, eg: `m_vault`, etc <br>
+**Private Variables**/**Functions** must append a `_` with the above rules applied, eg: `m_vault_`, `unlock_`, etc <br>
+All **Global Consts** must prepend a `c_` with the above rules applied, eg: `c_app_name`, etc <br>
+All **Defines** must use All Caps with Snake Case, eg: `CLIENTWARDEN_APP`, etc <br>
 All files in the Vault core must be under a `clientwarden` namespace. <br>
-All *Namespaces* must use lower Snake Case, eg: `clientwarden::utils`, `folder_utils`, etc <br>
+All **Namespaces** must use lower Snake Case, eg: `clientwarden::utils`, `folder_utils`, etc <br>
 
 ### Formatting Code
-All code must use `4 Spaces` for *indentation*. <br>
-Code must use the `K&R` style for *braces*, eg: <br>
+All code must use `4 Spaces` for **indentation**. <br>
+Code must use the `K&R` style for **braces**, eg: <br>
 ```
 void main() {
     return;
 }
 ```
-*Line Length* must be limited by `100` characters (Note: This varies across langs and UI's, so this is only valid for the C++ Core). <br>
-*Pointers* must be aligned to the `left`, eg: `char* name;`.
+**Line Length** must be limited by `100` characters (Note: This varies across langs and UI's, so this is only valid for the C++ Core). <br>
+**Pointers** must be aligned to the `left`, eg: `char** name;`.
 
 ### Language Feature Conventions
-*nullptr*'s must be used to specify a `NULL` (Do not use `NULL` or `0`). <br>
-All *enums* must be an `enum class`. <br>
-*Raw Pointer*s are not to used, as they are unsafe. `shared_ptr`'s must be used to to hold a pointer (Note: references are allowed - `&`). <br>
-*auto*'s are *NOT* to be used in this repo. All var types must be specified. <br>
-*const type& var* are not to be used, unless absolutely necessary. <br>
-*Forward Declaration*s are not to be used, unless absolutely necessary to prevent circular dependencies.
+**nullptr**'s must be used to specify a `NULL` (Do not use `NULL` or `0`). <br>
+All **enums** must be an `enum class`. <br>
+**Raw Pointer**s are not to used, as they are unsafe. `shared_ptr`'s must be used to to hold a pointer (Note: references are allowed - `&`). <br>
+**auto**'s are **NOT** to be used in this repo. All var types must be specified. <br>
+**const type& var** are not to be used, unless absolutely necessary. <br>
+**Forward Declaration**s are not to be used, unless absolutely necessary to prevent circular dependencies.
 
 ### Comment Style
-Due to the flaws and un-maintainability of the old codebase, it is now *REQUIRED* to use `JavaDoc` style comments, eg: <br>
+Due to the flaws and un-maintainability of the old codebase, it is now **REQUIRED** to use `JavaDoc` style comments, eg: <br>
 ```
 /**
  * @brief Attempts to unlock using the password
@@ -60,4 +60,4 @@ bool unlock_(type password);
 ```
 
 ### Error Handling
-A *try*/*catch* must be used in every call to the Vault Core from the UI. However, the *VaultManager* must also use a `try/catch` when initialising and setting up the Vault. Serious errors like the `Invalid Mac Key` must cause the Vault to enter a `Failed` State which alerts the User that something has gone seriously wrong and the app must be restarted.
+A **try**/**catch** must be used in every call to the Vault Core from the UI. However, the **VaultManager** must also use a `try/catch` when initialising and setting up the Vault. Serious errors like the `Invalid Mac Key` must cause the Vault to enter a `Failed` State which alerts the User that something has gone seriously wrong and the app must be restarted.
