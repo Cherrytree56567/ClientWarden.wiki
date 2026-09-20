@@ -118,6 +118,15 @@ Consequences:
  - Keeps the code maintainable
  - Creates a massive amount of classes causing a visual learning curve
 
+### ADR 7: Credential Separation
+Currently, ClientWarden uses 3 login funcs to login (via password, code or passkey).
+Separate the login options into a credential and use a `variant` to use them as one credential.
+Consequences:
+ - Makes it easier to add more login options
+ - Only creates one login func
+ - Variant needs to be unwrapped inside func
+ - Creates more structs
+
 ## Quality Requirements
 
 | Goal            | Solution                                                                 |
