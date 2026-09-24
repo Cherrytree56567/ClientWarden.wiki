@@ -135,6 +135,14 @@ Consequences:
  - It doesnt store the type of KDF required
  - Requires KDF Params + Salt (email) to be stored in plain text
 
+### ADR 9: Store local modified date separately
+Currently, whenever a local change is made, the revision date is overridden with the local date.
+Store the local revision date separately underneath a `revisionLocal` tag to preserve last sync revision and local revision.
+Consequences:
+ - Revision Date preserves server's revision date until a successful sync
+ - Both changes are detectable
+ - Sync needs to account for local revision and old server revision
+
 ## Quality Requirements
 
 | Goal            | Solution                                                                 |
