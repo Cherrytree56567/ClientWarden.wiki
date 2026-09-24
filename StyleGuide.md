@@ -40,7 +40,7 @@ void main() {
 All **enums** must be an `enum class`. <br>
 **Raw Pointer**s are not to used, as they are unsafe. `shared_ptr`'s must be used to to hold a pointer (Note: references are allowed - `&`). <br>
 **auto**'s are **NOT** to be used in this repo. All var types must be specified. <br>
-**const type& var** are not to be used, unless absolutely necessary. <br>
+**const type& var** are not to be used, except for references to prevent copies. <br>
 **Forward Declaration**s are not to be used, unless absolutely necessary to prevent circular dependencies.
 
 ### Comment Style

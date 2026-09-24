@@ -85,7 +85,7 @@ Consequences:
 
 ### ADR 3: Strictly use Botan Secure Vectors instead of standard Strings
 Passwords or any sensitive information stored in an `std::string` cannot be completely erased from memory as it may be cached or paged or left behind. Botan provides a secure vector that is designed for secure storage of data which can be easily erased.
-All data in the Vault must strictly use a Botan `secure_vector` instead of an `std::string`. This doesnt affect the UI since the UI uses its own type of String which will be converted eventually to a Botan `secure_vector`.
+All sensitive data in the Vault must strictly use a Botan `secure_vector` instead of an `std::string`. This doesnt affect the UI since the UI uses its own type of String which will be converted eventually to a Botan `secure_vector`.
 Consequences: 
  - Keeps all Vault data secure
  - Data is zero'd on release
@@ -126,6 +126,14 @@ Consequences:
  - Only creates one login func
  - Variant needs to be unwrapped inside func
  - Creates more structs
+
+### ADR 8: Store KDF Params and Salt in Vault
+Currently, ClientWarden stores KDF Params and salt in the keychain, which is slow and has a possibility of getting out of sync with the Vault. The Vault JSON also holds these values but are currently unused.
+Store/Use KDF Params and Salt in/from the Vault JSON itself to lock both pieces of information with the Vault.
+Consequences:
+ - Prevents Vault Decryption Data from being out of sync with the Vault
+ - It doesnt store the type of KDF required
+ - Requires KDF Params + Salt (email) to be stored in plain text
 
 ## Quality Requirements
 
