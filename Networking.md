@@ -193,7 +193,17 @@ VaultWarden then sends a `GET` request to `<VWURL>/api/sync` which returns a JSO
   "ciphers": [
     {
       "archivedDate": "2026-08-10T07:52:03.231119Z",
-      "attachments": null,
+      "attachments": [
+        {
+          "fileName": "2....",
+          "id": "XXXXXXXXXXXXXXXXXXXX",
+          "key": "2....",
+          "object": "attachment",
+          "size": "<NUM>>",
+          "sizeName": "XX.XX KB",
+          "url": "https://<URL>/attachments/<UUID>/<AttachmentID>?token=<TOKEN>"
+        }
+      ],
       "card": null,
       "collectionIds": [],
       "creationDate": "2026-07-31T06:51:25.742018Z",
