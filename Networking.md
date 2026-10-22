@@ -227,7 +227,24 @@ VaultWarden then sends a `GET` request to `<VWURL>/api/sync` which returns a JSO
       "key": "...",
       "login": {
         "autofillOnPageLoad": null,
-        "fido2Credentials": null,
+        "fido2Credentials": [
+          {
+            "counter": "2.XXX",
+            "creationDate": "<DATE>",
+            "credentialId": "2.XXX",
+            "discoverable": "2.XXX",
+            "keyAlgorithm": "2.XXX",
+            "keyCurve": "2.XXX",
+            "keyType": "2.XXX",
+            "keyValue": "2.XXX",
+            "response": null,
+            "rpId": "2.XXX",
+            "rpName": "2.X",
+            "userDisplayName": "2.XXX",
+            "userHandle": "2.XXX",
+            "userName": "2.XXX"
+          }
+        ]
         "password": "...",
         "passwordRevisionDate": null,
         "totp": "...",
